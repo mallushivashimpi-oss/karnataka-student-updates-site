@@ -6,7 +6,7 @@ body{margin:0;font:17px/1.65 "Noto Sans","Noto Sans Kannada",system-ui,sans-seri
 header{border-bottom:3px solid var(--red)}
 .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px;padding-top:14px;padding-bottom:12px}
 .brand{font-weight:700;color:var(--ink);text-decoration:none}
-nav a{margin-left:14px;color:var(--muted);font-size:.9rem}
+nav{display:flex;gap:14px}nav a{color:var(--muted);font-size:.9rem}
 h1{font-size:1.7rem;line-height:1.25;margin:28px 0 8px}
 h2{font-size:1.2rem;margin:24px 0 6px}
 a{color:var(--red)}
