@@ -1,26 +1,43 @@
-:root{--ink:#1c1b1f;--paper:#fbfaf8;--line:#e4e1da;--muted:#5d5a55;--red:#b3261e;--gold:#ffd23f}
-@media(prefers-color-scheme:dark){:root{--ink:#f1efea;--paper:#17161a;--line:#34323a;--muted:#a9a59d;--red:#ff8a80}}
+:root{--ink:#111;--sub:#666;--line:#ddd;--blue:#1e6fd9;--ind:#3949ab;--gold:#ffd23f;--red:#b3261e}
 *{box-sizing:border-box}
-body{margin:0;font:17px/1.65 "Noto Sans","Noto Sans Kannada",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.75 "Baloo Tamma 2","Noto Sans Kannada",system-ui,sans-serif}
 .wrap{max-width:680px;margin:0 auto;padding:0 18px}
-header{border-bottom:3px solid var(--red)}
-.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px;padding-top:14px;padding-bottom:12px}
-.brand{font-weight:700;color:var(--ink);text-decoration:none}
-nav{display:flex;gap:14px}nav a{color:var(--muted);font-size:.9rem}
-h1{font-size:1.7rem;line-height:1.25;margin:28px 0 8px}
-h2{font-size:1.2rem;margin:24px 0 6px}
-a{color:var(--red)}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.sec{font-size:.95rem;font-weight:700;margin:28px 0 0;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--muted)}
-.row{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
-.row h2{font-size:1.02rem;margin:0}
-.row p{margin:2px 0 0;color:var(--muted);font-size:.88rem}
-.due{flex:none;width:62px;text-align:center;background:var(--gold);color:#1c1b1f;border-radius:4px;padding:6px 0;font-weight:700;line-height:1.2}
-.due small{display:block;font-weight:400;font-size:.75rem}
-.empty{padding:20px 0;color:var(--muted)}
-.meta{color:var(--muted);font-size:.9rem}
-.note{border-left:4px solid var(--gold);padding:6px 14px;background:rgba(255,210,63,.18)}
-footer{margin-top:44px;padding-bottom:28px;color:var(--muted);font-size:.85rem}
-.kn{display:block;font-size:.8rem;font-weight:400;color:var(--muted)}
-.thumb{flex:none;width:72px;height:72px;border-radius:6px}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap:first-child{position:relative;text-align:center;padding-top:14px;padding-bottom:8px}
+.brand{display:inline-flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--ink)}
+.brand img{width:44px;height:44px;border-radius:50%}
+.name{font:700 clamp(1.25rem,6.2vw,1.9rem)/1.25 "Noto Serif",Georgia,serif}
+.menu{position:absolute;left:8px;top:50%;transform:translateY(-50%)}
+.menu summary{list-style:none;cursor:pointer;padding:12px 10px;display:block}
+.menu summary::-webkit-details-marker{display:none}
+.hb{display:block;width:26px;height:2px;background:var(--ink);box-shadow:0 8px 0 var(--ink),0 -8px 0 var(--ink)}
+.menu nav{position:absolute;top:100%;left:0;z-index:5;min-width:190px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.12);padding:6px 0}
+.menu nav a{display:block;padding:8px 16px;color:var(--ink);text-decoration:none;font-weight:600}
+.cats{display:flex;gap:24px;overflow-x:auto;white-space:nowrap}
+.cats a{flex:none;font-weight:800;color:var(--ink);text-decoration:none;padding:6px 0;border-bottom:3px solid transparent}
+.cats a[aria-current]{border-color:var(--red)}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--ind);outline-offset:2px}
+.crumb{font-size:.95rem;margin:18px 0 4px;color:var(--sub)}
+.crumb a{text-decoration:none}
+.cat{margin:18px 0 0;font-weight:800;color:var(--ind)}
+.crumb+.cat{margin-top:8px}
+h1{font-size:clamp(1.65rem,7vw,2.1rem);line-height:1.3;font-weight:800;margin:2px 0 10px}
+h2{font-size:1.25rem;font-weight:800;margin:24px 0 4px}
+.sub{color:var(--sub);font-size:1.1rem;line-height:1.6;margin:0 0 16px}
+.banner{display:block;width:100%;height:auto;border-radius:4px;margin:6px 0 10px}
+.by{margin:14px 0 0;font-weight:800}
+.upd{margin:0;color:var(--sub);font-size:.9rem}
+.share{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+.share a{padding:4px 14px;border-radius:4px;color:#fff;text-decoration:none;font-weight:800;font-size:.9rem}
+.wa{background:#128c7e}.fb{background:#3b5998}.xx{background:#111}.tg{background:#1b7fb3}
+.row{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.row h2{font-size:1.1rem;line-height:1.4;margin:0}
+.row p{margin:2px 0 0;color:var(--sub);font-size:.9rem;line-height:1.5}
+.thumb{flex:none;width:72px;height:72px;border-radius:4px}
 .when{color:var(--red)}
+.empty{color:var(--sub);padding:18px 0}
+.meta{color:var(--sub);font-size:.9rem}
+.note{border-left:4px solid var(--gold);padding:6px 14px;background:#fff8dc}
+footer{margin-top:44px;padding-top:14px;padding-bottom:28px;color:var(--sub);font-size:.85rem;border-top:1px solid var(--line)}
