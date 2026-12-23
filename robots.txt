@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mallushivashimpi-oss.github.io/karnataka-student-updates-site/sitemap.xml
