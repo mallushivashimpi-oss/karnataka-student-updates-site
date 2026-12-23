@@ -8,7 +8,7 @@ body{margin:0;background:#fff;color:var(--ink);font:17px/1.75 "Baloo Tamma 2","N
 .brand{display:inline-flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--ink)}
 .brand img{width:44px;height:44px;border-radius:50%}
 .name{font:700 clamp(1.25rem,6.2vw,1.9rem)/1.25 "Noto Serif",Georgia,serif}
-.menu{position:absolute;left:8px;top:50%;transform:translateY(-50%)}
+.menu{position:absolute;left:8px;top:22px}
 .menu summary{list-style:none;cursor:pointer;padding:12px 10px;display:block}
 .menu summary::-webkit-details-marker{display:none}
 .hb{display:block;width:26px;height:2px;background:var(--ink);box-shadow:0 8px 0 var(--ink),0 -8px 0 var(--ink)}
