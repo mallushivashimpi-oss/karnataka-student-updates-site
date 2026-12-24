@@ -21,3 +21,5 @@ Domain: not bought yet (still github.io). Base URL not confirmed, so canonical, 
 - The page template is embedded inside admin.html. If the menu/header/footer changes, Claude must rebuild admin.html.
 - Publish needs 3 ticks: official link added, dates matched on official site, article read.
 - Token setup (owner): GitHub > Settings > Developer settings > Fine-grained tokens > only this repo > Contents: Read and write > 90 days.
+- 24 Dec 2026: admin token is now kept in sessionStorage (removed when browser closes) unless "yaad rakho" is ticked; auto logout after 15 minutes idle. Token advice: 30 days expiry, one repo only.
+- Repo name is karnataka-student-updates-site (owner mallushivashimpi-oss). Site URL has the repo name in the path.

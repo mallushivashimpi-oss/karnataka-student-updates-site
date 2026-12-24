@@ -3,7 +3,7 @@
 <h1>Saraswati Future Leaders - Admin</h1>
 <section id="login"><h2>Login</h2><p class="hint">Token sirf aapke phone ke browser mein rehta hai, site ki files mein kabhi nahi.</p>
 <label>GitHub username<input id="ow" value="mallushivashimpi-oss" autocapitalize="none"></label><label>Repository ka naam<input id="rp" value="mallushivashimpi-oss.github.io" autocapitalize="none"></label><label>Token<input id="tk" type="password" autocomplete="off"></label>
-<button id="go">Login</button><p id="lerr" style="color:#b3261e"></p></section>
+<label class="chk"><input type="checkbox" id="rm">Is phone par token yaad rakho (kam safe). Na tick karo to browser band hote hi token hat jayega.</label><button id="go">Login</button><p id="lerr" style="color:#b3261e"></p></section>
 <section id="app" hidden><p>Login: <b id="who"></b> <button class="alt" id="out">Logout</button></p>
 <h2>Article</h2><p class="hint">Likhne ka tareeka: <b>## Heading</b>, <b>- list</b>, <b>1. numbered</b>, <b>**bold**</b>, <b>[text](https://link)</b>. Khali line = naya paragraph.</p>
 <label>Title<input id="t"></label><label>Summary (1-2 line)<textarea id="s" style="min-height:80px"></textarea></label>
@@ -57,13 +57,15 @@ const card=(f,photo)=>'<a class="row" data-c="'+f.c+'" href="'+f.sl+'.html">'+(p
 const IDS=['t','s','c','sl','ct','cw','cl','ou','on','b','pa'];
 function F(){const v=i=>$(i).value;return{t:v('t').trim(),s:v('s').trim(),c:v('c'),sl:(v('sl').trim()||slugify(v('t'))),ct:v('ct').trim(),cw:v('cw').trim(),cl:v('cl').trim()||'update',ou:v('ou').trim(),on:v('on').trim()||'official website',b:v('b'),pa:v('pa').trim()}}
 const log=(m,bad)=>{const e=$('log');e.textContent=m;e.style.color=bad?'#b3261e':'#111'};
-let cfg=null;try{cfg=JSON.parse(localStorage.getItem('adm')||'null')}catch(e){}
+let cfg=null;try{cfg=JSON.parse(sessionStorage.getItem('adm')||localStorage.getItem('adm')||'null')}catch(e){}
+let idle;function bump(){clearTimeout(idle);if(cfg)idle=setTimeout(()=>{localStorage.removeItem('adm');sessionStorage.removeItem('adm');cfg=null;show();$('lerr').textContent='15 minute kuch nahi kiya, isliye logout ho gaya.'},900000)}
+['click','keydown','touchstart','input'].forEach(e=>document.addEventListener(e,bump));
 function show(){$('login').hidden=!!cfg;$('app').hidden=!cfg;if(cfg)$('who').textContent=cfg.owner+'/'+cfg.repo}
 $('go').onclick=async()=>{const c={owner:$('ow').value.trim(),repo:$('rp').value.trim(),token:$('tk').value.trim()};
  try{const r=await fetch('https://api.github.com/repos/'+c.owner+'/'+c.repo,{headers:{Authorization:'Bearer '+c.token}});
-  if(!r.ok)throw 0;cfg=c;localStorage.setItem('adm',JSON.stringify(c));$('tk').value='';show();$('lerr').textContent=''}
+  if(!r.ok)throw 0;cfg=c;($('rm').checked?localStorage:sessionStorage).setItem('adm',JSON.stringify(c));$('tk').value='';show();bump();$('lerr').textContent=''}
  catch(e){$('lerr').textContent='Login nahi hua. Owner, repo ka naam aur token check karo.'}};
-$('out').onclick=()=>{localStorage.removeItem('adm');cfg=null;show()};
+$('out').onclick=()=>{localStorage.removeItem('adm');sessionStorage.removeItem('adm');cfg=null;show()};
 function save(){const d={};IDS.forEach(i=>d[i]=$(i).value);try{localStorage.setItem('draft',JSON.stringify(d))}catch(e){}}
 try{const d=JSON.parse(localStorage.getItem('draft')||'null');if(d)IDS.forEach(i=>{if(d[i]!=null)$(i).value=d[i]})}catch(e){}
 IDS.forEach(i=>$(i).addEventListener('input',()=>{save();$('wc').textContent=words($('b').value)}));
@@ -95,5 +97,5 @@ $('pub').onclick=async()=>{const f=F();$('pub').disabled=true;
   const base='https://'+cfg.owner+'.github.io/'+(cfg.repo.toLowerCase()===(cfg.owner+'.github.io').toLowerCase()?'':cfg.repo+'/');
   log('Ho gaya! 1-2 minute mein live hoga:\n'+base+f.sl+'.html');localStorage.removeItem('draft')}
  catch(e){log('Error: '+e.message,1)}ck()};
-show();
+show();bump();
 </script></body></html>
