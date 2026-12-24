@@ -2,7 +2,7 @@
 <style>body{font:16px/1.5 system-ui,sans-serif;margin:auto;padding:16px;max-width:680px;color:#111}h1{font-size:1.4rem}h2{font-size:1.1rem;margin:22px 0 0}label{display:block;font-weight:700;margin-top:12px}input,select,textarea{width:100%;font:inherit;padding:10px;border:1px solid #aaa;border-radius:6px}textarea{min-height:280px}button{font:inherit;font-weight:700;padding:12px 16px;border:0;border-radius:6px;background:#3949ab;color:#fff;margin:10px 8px 0 0}button.alt{background:#555}button:disabled{opacity:.4}.log{white-space:pre-wrap;background:#f3f3f3;padding:10px;border-radius:6px;margin-top:10px}iframe{width:100%;height:720px;border:1px solid #aaa;border-radius:6px;margin-top:10px}.hint{color:#555;font-size:.9rem}.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}.chk input{width:auto;margin-top:5px}[hidden]{display:none!important}</style></head><body>
 <h1>Saraswati Future Leaders - Admin</h1>
 <section id="login"><h2>Login</h2><p class="hint">Token sirf aapke phone ke browser mein rehta hai, site ki files mein kabhi nahi.</p>
-<label>GitHub username<input id="ow" value="mallushivashimpi-oss" autocapitalize="none"></label><label>Repository ka naam<input id="rp" value="mallushivashimpi-oss.github.io" autocapitalize="none"></label><label>Token<input id="tk" type="password" autocomplete="off"></label>
+<label>GitHub username<input id="ow" value="mallushivashimpi-oss" autocapitalize="none"></label><label>Repository ka naam<input id="rp" value="karnataka-student-updates-site" autocapitalize="none"></label><label>Token<input id="tk" type="password" autocomplete="off"></label>
 <label class="chk"><input type="checkbox" id="rm">Is phone par token yaad rakho (kam safe). Na tick karo to browser band hote hi token hat jayega.</label><button id="go">Login</button><p id="lerr" style="color:#b3261e"></p></section>
 <section id="app" hidden><p>Login: <b id="who"></b> <button class="alt" id="out">Logout</button></p>
 <h2>Article</h2><p class="hint">Likhne ka tareeka: <b>## Heading</b>, <b>- list</b>, <b>1. numbered</b>, <b>**bold**</b>, <b>[text](https://link)</b>. Khali line = naya paragraph.</p>
@@ -61,10 +61,14 @@ let cfg=null;try{cfg=JSON.parse(sessionStorage.getItem('adm')||localStorage.getI
 let idle;function bump(){clearTimeout(idle);if(cfg)idle=setTimeout(()=>{localStorage.removeItem('adm');sessionStorage.removeItem('adm');cfg=null;show();$('lerr').textContent='15 minute kuch nahi kiya, isliye logout ho gaya.'},900000)}
 ['click','keydown','touchstart','input'].forEach(e=>document.addEventListener(e,bump));
 function show(){$('login').hidden=!!cfg;$('app').hidden=!cfg;if(cfg)$('who').textContent=cfg.owner+'/'+cfg.repo}
-$('go').onclick=async()=>{const c={owner:$('ow').value.trim(),repo:$('rp').value.trim(),token:$('tk').value.trim()};
- try{const r=await fetch('https://api.github.com/repos/'+c.owner+'/'+c.repo,{headers:{Authorization:'Bearer '+c.token}});
-  if(!r.ok)throw 0;cfg=c;($('rm').checked?localStorage:sessionStorage).setItem('adm',JSON.stringify(c));$('tk').value='';show();bump();$('lerr').textContent=''}
- catch(e){$('lerr').textContent='Login nahi hua. Owner, repo ka naam aur token check karo.'}};
+$('go').onclick=async()=>{const c={owner:$('ow').value.replace(/\s/g,''),repo:$('rp').value.replace(/\s/g,''),token:$('tk').value.replace(/\s/g,'')};
+ try{let r;try{r=await fetch('https://api.github.com/repos/'+c.owner+'/'+c.repo,{headers:{Authorization:'Bearer '+c.token}})}catch(e){throw new Error('GitHub tak pahunch nahi paaye. Internet check karo.')}
+  if(r.status===401)throw new Error('Token galat, adhoora ya expire hai (401). Dobara copy karke paste karo.');
+  if(r.status===404)throw new Error('Repo nahi mili (404). Username aur repo ka naam check karo.');
+  if(!r.ok)throw new Error('GitHub ne mana kiya ('+r.status+').');
+  const j=await r.json();if(j.permissions&&j.permissions.push===false)throw new Error('Token ko Contents ka Read and write access chahiye.');
+  cfg=c;($('rm').checked?localStorage:sessionStorage).setItem('adm',JSON.stringify(c));$('tk').value='';show();bump();$('lerr').textContent=''}
+ catch(e){$('lerr').textContent=e.message}};
 $('out').onclick=()=>{localStorage.removeItem('adm');sessionStorage.removeItem('adm');cfg=null;show()};
 function save(){const d={};IDS.forEach(i=>d[i]=$(i).value);try{localStorage.setItem('draft',JSON.stringify(d))}catch(e){}}
 try{const d=JSON.parse(localStorage.getItem('draft')||'null');if(d)IDS.forEach(i=>{if(d[i]!=null)$(i).value=d[i]})}catch(e){}
