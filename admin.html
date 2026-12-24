@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Admin</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;margin:auto;padding:16px;max-width:680px;color:#111}h1{font-size:1.4rem}h2{font-size:1.1rem;margin:22px 0 0}label{display:block;font-weight:700;margin-top:12px}input,select,textarea{width:100%;font:inherit;padding:10px;border:1px solid #aaa;border-radius:6px}textarea{min-height:280px}button{font:inherit;font-weight:700;padding:12px 16px;border:0;border-radius:6px;background:#3949ab;color:#fff;margin:10px 8px 0 0}button.alt{background:#555}button:disabled{opacity:.4}.log{white-space:pre-wrap;background:#f3f3f3;padding:10px;border-radius:6px;margin-top:10px}iframe{width:100%;height:720px;border:1px solid #aaa;border-radius:6px;margin-top:10px}.hint{color:#555;font-size:.9rem}.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}.chk input{width:auto;margin-top:5px}[hidden]{display:none!important}</style></head><body>
+<h1>Saraswati Future Leaders - Admin</h1>
+<section id="login"><h2>Login</h2><p class="hint">Token sirf aapke phone ke browser mein rehta hai, site ki files mein kabhi nahi.</p>
+<label>GitHub username<input id="ow" value="mallushivashimpi-oss" autocapitalize="none"></label><label>Repository ka naam<input id="rp" value="mallushivashimpi-oss.github.io" autocapitalize="none"></label><label>Token<input id="tk" type="password" autocomplete="off"></label>
+<button id="go">Login</button><p id="lerr" style="color:#b3261e"></p></section>
+<section id="app" hidden><p>Login: <b id="who"></b> <button class="alt" id="out">Logout</button></p>
+<h2>Article</h2><p class="hint">Likhne ka tareeka: <b>## Heading</b>, <b>- list</b>, <b>1. numbered</b>, <b>**bold**</b>, <b>[text](https://link)</b>. Khali line = naya paragraph.</p>
+<label>Title<input id="t"></label><label>Summary (1-2 line)<textarea id="s" style="min-height:80px"></textarea></label>
+<label>Section<select id="c"><option value="students">Students</option><option value="farmers">Farmers</option><option value="schemes">Schemes</option><option value="jobs">Jobs</option></select></label>
+<label>Official link (https://...)<input id="ou" inputmode="url" autocapitalize="none"></label><label>Official site ka naam<input id="on" placeholder="jaise: ssp.karnataka.gov.in"></label>
+<label>Article<textarea id="b" placeholder="## Who can apply&#10;...&#10;&#10;## Documents needed&#10;- Aadhaar&#10;&#10;## How to apply&#10;1. Step"></textarea></label>
+<p>Words: <b id="wc">0</b> (target 400+)</p>
+<h2>Home page card</h2><label>Card ka chhota title (khali chhodo to title hi lagega)<input id="ct"></label><label>Card ki line (jaise: Last date 30 Dec 2026)<input id="cw"></label><label>Card ka type (jaise: scholarship, job, farmers)<input id="cl"></label>
+<label>Slug (link ka naam, khali chhodo to title se banega)<input id="sl" autocapitalize="none"></label>
+<h2>Photo (optional)</h2><input id="pf" type="file" accept="image/*"><label>Photo ka alt text (photo kya dikhati hai)<input id="pa"></label>
+<button class="alt" id="sv">Draft save</button><button class="alt" id="pv">Preview</button><button class="alt" id="cl2">Form saaf</button>
+<iframe id="fr" sandbox="allow-same-origin" hidden></iframe>
+<h2>Publish</h2>
+<label class="chk"><input type="checkbox" id="k1">Official link daal diya hai</label><label class="chk"><input type="checkbox" id="k2">Saari dates aur rules official site se match kiye</label><label class="chk"><input type="checkbox" id="k3">Poora article padh liya</label>
+<button id="pub">Publish</button><div class="log" id="log"></div></section>
+<script>
+const TPL="<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>{{TITLE}}<\/title><meta name=\"description\" content=\"{{DESC}}\"><meta property=\"og:site_name\" content=\"Saraswati Future Leaders\"><meta property=\"og:type\" content=\"article\"><meta property=\"og:title\" content=\"{{TITLE}}\"><meta property=\"og:description\" content=\"{{DESC}}\"><script type=\"application/ld+json\">{{LDJSON}}<\/script><link rel=\"icon\" href=\"logo.png\"><link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link href=\"https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@400;600;800&family=Noto+Serif:wght@700&display=swap\" rel=\"stylesheet\"><link rel=\"stylesheet\" href=\"style.css\"><\/head><body>\n<header class=\"top\"><div class=\"wrap\"><details class=\"menu\"><summary aria-label=\"Menu\"><span class=\"hb\"><\/span><\/summary><nav><a href=\"about.html\" lang=\"kn\" data-en=\"About\">ನಮ್ಮ ಬಗ್ಗೆ<\/a><a href=\"contact.html\" lang=\"kn\" data-en=\"Contact\">ಸಂಪರ್ಕಿಸಿ<\/a><a href=\"privacy.html\" lang=\"kn\" data-en=\"Privacy policy\">ಗೌಪ್ಯತಾ ನೀತಿ<\/a><a href=\"terms.html\" lang=\"kn\" data-en=\"Terms\">ನಿಯಮಗಳು<\/a><a href=\"disclaimer.html\" lang=\"kn\" data-en=\"Disclaimer\">ಹಕ್ಕು ನಿರಾಕರಣೆ<\/a><button type=\"button\" class=\"lang\" id=\"langbtn\">English<\/button><\/nav><\/details><a class=\"brand\" href=\"index.html\"><img src=\"logo.png\" alt=\"\" width=\"44\" height=\"44\"><span class=\"name\">Saraswati Future Leaders<\/span><\/a><\/div><nav class=\"cats wrap\" aria-label=\"Sections\"><a href=\"index.html\" lang=\"kn\" data-en=\"Home\">ಮುಖಪುಟ<\/a><a href=\"index.html?c=students\" lang=\"kn\" data-en=\"Students\">ವಿದ್ಯಾರ್ಥಿಗಳು<\/a><a href=\"index.html?c=farmers\" lang=\"kn\" data-en=\"Farmers\">ರೈತರು<\/a><a href=\"index.html?c=schemes\" lang=\"kn\" data-en=\"Schemes\">ಯೋಜನೆಗಳು<\/a><a href=\"index.html?c=jobs\" lang=\"kn\" data-en=\"Jobs\">ಉದ್ಯೋಗ<\/a><\/nav><\/header>\n<main class=\"wrap\"><nav class=\"crumb\" aria-label=\"Breadcrumb\"><a href=\"index.html\" lang=\"kn\" data-en=\"Home\">ಮುಖಪುಟ<\/a> › <a href=\"index.html?c={{CAT}}\" lang=\"kn\" data-en=\"{{CATEN}}\">{{CATKN}}<\/a><\/nav><p class=\"cat\" lang=\"kn\" data-en=\"{{CATEN}}\">{{CATKN}}<\/p><h1>{{H1}}<\/h1><p class=\"sub\">{{SUMMARY}}<\/p>{{MEDIA}}<p class=\"by\">Saraswati Future Leaders<\/p><p class=\"upd\">Updated On: {{DATEHUMAN}}<\/p><div class=\"share\"><a data-s=\"wa\" class=\"wa\" target=\"_blank\" rel=\"noopener\">WhatsApp<\/a><a data-s=\"fb\" class=\"fb\" target=\"_blank\" rel=\"noopener\">Facebook<\/a><a data-s=\"x\" class=\"xx\" target=\"_blank\" rel=\"noopener\">X<\/a><a data-s=\"tg\" class=\"tg\" target=\"_blank\" rel=\"noopener\">Telegram<\/a><\/div>{{BODY}}<p class=\"meta\">Last updated: {{DATELONG}}. This is not a government website. Always confirm details on the official website before you apply.<\/p><\/main>\n<footer class=\"wrap\">Independent website, not run by any government body. Confirm every date on the official link before you apply.<br><a href=\"terms.html\">Terms<\/a> · <a href=\"disclaimer.html\">Disclaimer<\/a> · <a href=\"privacy.html\">Privacy<\/a><\/footer><script>(function(){var u=encodeURIComponent(location.href),t=encodeURIComponent(document.title),m={wa:'https://wa.me/?text='+t+'%20'+u,fb:'https://www.facebook.com/sharer/sharer.php?u='+u,x:'https://twitter.com/intent/tweet?text='+t+'&url='+u,tg:'https://t.me/share/url?url='+u+'&text='+t};document.querySelectorAll('[data-s]').forEach(function(a){a.href=m[a.dataset.s]})})();<\/script><script>(function(){var b=document.getElementById('langbtn'),l='kn';function ap(){document.querySelectorAll('[data-en]').forEach(function(e){if(!e.hasAttribute('data-kn'))e.setAttribute('data-kn',e.textContent);e.textContent=l==='en'?e.getAttribute('data-en'):e.getAttribute('data-kn');e.lang=l==='en'?'en':'kn'});if(b)b.textContent=l==='en'?'ಕನ್ನಡ':'English'}try{l=localStorage.getItem('lang')||'kn'}catch(e){}ap();if(b)b.onclick=function(){l=l==='en'?'kn':'en';try{localStorage.setItem('lang',l)}catch(e){}ap()}})();<\/script><\/body><\/html>";const CATS={"students": ["ವಿದ್ಯಾರ್ಥಿಗಳು", "Students", "#ffd23f", "<g fill=\"#1c1b1f\"><path d=\"M24 11 5 20.5 24 30l19-9.5z\"/><path d=\"M13 26v8c0 3 5 6 11 6s11-3 11-6v-8l-11 5z\"/></g>"], "farmers": ["ರೈತರು", "Farmers", "#2e7d32", "<path d=\"M10 37C10 22 20 11 38 11c0 16-8 26-24 26z\" fill=\"#fff\"/><path d=\"M10 39 28 21\" stroke=\"#2e7d32\" stroke-width=\"2.5\" fill=\"none\"/>"], "schemes": ["ಯೋಜನೆಗಳು", "Schemes", "#3949ab", "<rect x=\"12\" y=\"8\" width=\"24\" height=\"32\" rx=\"3\" fill=\"#fff\"/><path d=\"M17 17h14M17 24h14M17 31h9\" stroke=\"#3949ab\" stroke-width=\"3\"/>"], "jobs": ["ಉದ್ಯೋಗ", "Jobs", "#b3261e", "<rect x=\"9\" y=\"17\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#fff\"/><path d=\"M18 17v-4h12v4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\"/>"]};
+const $=i=>document.getElementById(i);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const at=s=>esc(s).replace(/"/g,'&quot;');
+const rep=(s,k,v)=>s.split('{{'+k+'}}').join(v);
+const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2">$1</a>');
+function md(t){const L=t.split(/\n/);let o='',list=null,p=[];
+ const fl=()=>{if(p.length){o+='<p>'+inl(p.join(' '))+'</p>';p=[]}},cl=()=>{if(list){o+='</'+list+'>';list=null}};
+ for(const raw of L){const l=raw.trim();let m;
+  if(!l){fl();cl();continue}
+  if(m=l.match(/^##\s+(.*)/)){fl();cl();o+='<h2>'+inl(m[1])+'</h2>'}
+  else if(m=l.match(/^[-*]\s+(.*)/)){fl();if(list!=='ul'){cl();o+='<ul>';list='ul'}o+='<li>'+inl(m[1])+'</li>'}
+  else if(m=l.match(/^\d+[.)]\s+(.*)/)){fl();if(list!=='ol'){cl();o+='<ol>';list='ol'}o+='<li>'+inl(m[1])+'</li>'}
+  else{cl();p.push(l)}}
+ fl();cl();return o}
+const slugify=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70);
+const words=t=>(t.trim().match(/\S+/g)||[]).length;
+function dates(){const d=new Date(),M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],n=d.getDate(),
+ sf=(n%10==1&&n!=11)?'st':(n%10==2&&n!=12)?'nd':(n%10==3&&n!=13)?'rd':'th',p=x=>String(x).padStart(2,'0');
+ return{iso:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(n),long:d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),human:n+sf+' '+M[d.getMonth()]+', '+d.getFullYear()}}
+const icon=c=>CATS[c][3];
+const thumb=c=>'<svg class="thumb" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="6" fill="'+CATS[c][2]+'"/>'+icon(c)+'</svg>';
+const banner=c=>'<svg class="banner" viewBox="0 0 640 360" aria-hidden="true"><rect width="640" height="360" fill="'+CATS[c][2]+'"/><g transform="translate(224 84) scale(4)">'+icon(c)+'</g></svg>';
+function build(f,photo,src){const C=CATS[f.c],D=dates();
+ const media=photo?'<img class="banner" src="'+src+'" alt="'+at(f.pa||f.t)+'" width="1280" height="720">':banner(f.c);
+ const note=f.ou?'<p class="note">Official website: <a href="'+at(f.ou)+'">'+esc(f.on)+'</a>. Confirm all dates and rules there before you apply.</p>':'';
+ const org={"@type":"Organization","name":"Saraswati Future Leaders"};
+ const ld={"@context":"https://schema.org","@type":"Article","headline":f.t,"description":f.s,"datePublished":D.iso,"dateModified":D.iso,"inLanguage":"en","author":org,"publisher":org};
+ let h=TPL;
+ [['TITLE',at(f.t)+' - Saraswati Future Leaders'],['DESC',at(f.s)],['CAT',f.c],['CATKN',C[0]],['CATEN',C[1]],['H1',esc(f.t)],['SUMMARY',esc(f.s)],['MEDIA',media],['DATEHUMAN',D.human],['DATELONG',D.long],['LDJSON',JSON.stringify(ld).replace(/</g,'\\u003c')]].forEach(a=>h=rep(h,a[0],a[1]));
+ return rep(h,'BODY',note+md(f.b))}
+const card=(f,photo)=>'<a class="row" data-c="'+f.c+'" href="'+f.sl+'.html">'+(photo?'<img class="thumb" src="images/'+f.sl+'.jpg" alt="">':thumb(f.c))+'<div><h2>'+esc(f.ct||f.t)+'</h2><p><b class="when">'+esc(f.cw)+'</b>, '+esc(f.cl)+'</p></div></a>\n';
+
+/* ---- UI ---- */
+const IDS=['t','s','c','sl','ct','cw','cl','ou','on','b','pa'];
+function F(){const v=i=>$(i).value;return{t:v('t').trim(),s:v('s').trim(),c:v('c'),sl:(v('sl').trim()||slugify(v('t'))),ct:v('ct').trim(),cw:v('cw').trim(),cl:v('cl').trim()||'update',ou:v('ou').trim(),on:v('on').trim()||'official website',b:v('b'),pa:v('pa').trim()}}
+const log=(m,bad)=>{const e=$('log');e.textContent=m;e.style.color=bad?'#b3261e':'#111'};
+let cfg=null;try{cfg=JSON.parse(localStorage.getItem('adm')||'null')}catch(e){}
+function show(){$('login').hidden=!!cfg;$('app').hidden=!cfg;if(cfg)$('who').textContent=cfg.owner+'/'+cfg.repo}
+$('go').onclick=async()=>{const c={owner:$('ow').value.trim(),repo:$('rp').value.trim(),token:$('tk').value.trim()};
+ try{const r=await fetch('https://api.github.com/repos/'+c.owner+'/'+c.repo,{headers:{Authorization:'Bearer '+c.token}});
+  if(!r.ok)throw 0;cfg=c;localStorage.setItem('adm',JSON.stringify(c));$('tk').value='';show();$('lerr').textContent=''}
+ catch(e){$('lerr').textContent='Login nahi hua. Owner, repo ka naam aur token check karo.'}};
+$('out').onclick=()=>{localStorage.removeItem('adm');cfg=null;show()};
+function save(){const d={};IDS.forEach(i=>d[i]=$(i).value);try{localStorage.setItem('draft',JSON.stringify(d))}catch(e){}}
+try{const d=JSON.parse(localStorage.getItem('draft')||'null');if(d)IDS.forEach(i=>{if(d[i]!=null)$(i).value=d[i]})}catch(e){}
+IDS.forEach(i=>$(i).addEventListener('input',()=>{save();$('wc').textContent=words($('b').value)}));
+$('wc').textContent=words($('b').value);
+$('sv').onclick=()=>{save();log('Draft is phone mein save ho gaya (photo save nahi hota).')};
+$('cl2').onclick=()=>{if(confirm('Form saaf kar dein?')){IDS.forEach(i=>{if(i!=='c')$(i).value=''});$('pf').value='';localStorage.removeItem('draft');$('wc').textContent=0}};
+$('pv').onclick=()=>{const f=F(),file=$('pf').files[0];if(!f.t||!f.b)return log('Pehle title aur article likho.',1);
+ const fr=$('fr');fr.srcdoc=build(f,!!file,file?URL.createObjectURL(file):'');fr.hidden=false;fr.scrollIntoView()};
+const ck=()=>{$('pub').disabled=!($('k1').checked&&$('k2').checked&&$('k3').checked)};['k1','k2','k3'].forEach(i=>$(i).onchange=ck);ck();
+const u64=s=>btoa(unescape(encodeURIComponent(s))),d64=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
+const blob64=b=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result.split(',')[1]);x.readAsDataURL(b)});
+async function shrink(file){const im=await createImageBitmap(file),w=Math.min(1280,im.width),h=Math.round(im.height*w/im.width),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);return new Promise(r=>c.toBlob(r,'image/jpeg',0.82))}
+const api=(p,o)=>fetch('https://api.github.com/repos/'+cfg.owner+'/'+cfg.repo+'/contents/'+p,Object.assign({headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json'}},o||{}));
+async function getFile(p){const r=await api(p);if(r.status===404)return null;if(!r.ok)throw new Error('GitHub error '+r.status+(r.status===403||r.status===401?': token mein Contents Read and write permission chahiye.':''));return r.json()}
+async function putFile(p,b64,msg,sha){const r=await api(p,{method:'PUT',body:JSON.stringify({message:msg,content:b64,sha:sha||undefined})});if(!r.ok)throw new Error(p+' save nahi hui ('+r.status+')')}
+$('pub').onclick=async()=>{const f=F();$('pub').disabled=true;
+ try{if(!f.t||!f.s||!f.b)throw new Error('Title, summary aur article zaroori hain.');
+  if(!/^https:\/\//.test(f.ou))throw new Error('Official link (https://...) zaroori hai.');
+  if(!/^[a-z0-9-]+$/.test(f.sl))throw new Error('Slug mein sirf a-z, 0-9 aur - chalega.');
+  if(!f.cw)throw new Error('Card ki line (jaise "Last date 30 Dec 2026") bharo.');
+  log('Publish ho raha hai...');
+  if(await getFile(f.sl+'.html'))throw new Error('Is slug ki file pehle se hai. Slug badlo.');
+  const file=$('pf').files[0];let photo=false;
+  if(file){await putFile('images/'+f.sl+'.jpg',await blob64(await shrink(file)),'Add image '+f.sl);photo=true}
+  await putFile(f.sl+'.html',u64(build(f,photo,'images/'+f.sl+'.jpg')),'Add post '+f.sl);
+  const ix=await getFile('index.html');if(!ix)throw new Error('index.html nahi mili.');
+  let h=d64(ix.content);const m=h.match(/<!-- ADD EACH NEW UPDATE HERE[\s\S]*?-->\n?/);if(!m)throw new Error('index.html mein jagah nahi mili.');
+  h=h.replace(m[0],()=>m[0]+card(f,photo));await putFile('index.html',u64(h),'List post '+f.sl,ix.sha);
+  const base='https://'+cfg.owner+'.github.io/'+(cfg.repo.toLowerCase()===(cfg.owner+'.github.io').toLowerCase()?'':cfg.repo+'/');
+  log('Ho gaya! 1-2 minute mein live hoga:\n'+base+f.sl+'.html');localStorage.removeItem('draft')}
+ catch(e){log('Error: '+e.message,1)}ck()};
+show();
+</script></body></html>

@@ -14,3 +14,10 @@ Domain: not bought yet (still github.io). Base URL not confirmed, so canonical, 
 3. Grow to 25-30 verified posts (official sources only)
 4. Cookie/consent notice, ads.txt and ad slots only after AdSense approval
 5. Verify on official sites: KSEAB 18 Mar, Yuva Nidhi rules, crop insurance dates for the owner's district
+
+## Admin panel (added 24 Dec 2026)
+- admin.html (not linked, noindex): login with GitHub fine-grained token (stored only in the owner's phone browser), write article, photo upload, preview, draft, publish.
+- Publish = commits to GitHub: new article page, optional images/<slug>.jpg, and a new card in index.html (inserted after the "ADD EACH NEW UPDATE HERE" comment in index.html - do not delete that comment).
+- The page template is embedded inside admin.html. If the menu/header/footer changes, Claude must rebuild admin.html.
+- Publish needs 3 ticks: official link added, dates matched on official site, article read.
+- Token setup (owner): GitHub > Settings > Developer settings > Fine-grained tokens > only this repo > Contents: Read and write > 90 days.
