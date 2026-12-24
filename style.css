@@ -42,3 +42,4 @@ h2{font-size:1.25rem;font-weight:800;margin:24px 0 4px}
 .note{border-left:4px solid var(--gold);padding:6px 14px;background:#fff8dc}
 footer{margin-top:44px;padding-top:14px;padding-bottom:28px;color:var(--sub);font-size:.85rem;border-top:1px solid var(--line)}
 .menu nav button{display:block;width:100%;text-align:left;padding:8px 16px;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-weight:800;color:var(--ink);cursor:pointer}
+footer a{color:var(--sub)}
